@@ -778,7 +778,7 @@ function vTopics() {
   const topicCard = (t, tq) => {
     const ta = acc(tq), tseen = seenCount(tq);
     const subs0 = (t.subs || []).filter(sb => tq.some(q => q.sub === sb.id)), fold = subs0.length > 1;
-    let c = `${fold ? `<details class="card tfold" data-tf="${esc(t.id)}" ${TF_OPEN().has(t.id) ? 'open' : ''}><summary class="topicrow">` : '<div class="card"><div class="topicrow">'}<span><b>${esc(t.name)}</b>${t.prof && t.prof !== COURSE.professors[0] ? `<span class="exlabel">${esc(t.prof)}’s lecture</span>` : ''}<small>${esc(t.label || fmtCite(t.cite))}</small>
+    let c = `${fold ? `<details class="card tfold" data-tf="${esc(t.id)}" ${TF_OPEN().has(t.id) ? 'open' : ''}><summary class="topicrow">` : '<div class="card"><div class="topicrow">'}<span><b>${esc(t.name)}</b>${t.prof && t.prof !== COURSE.professors[0] ? ` <span class="exlabel">${esc(t.prof)}’s lecture</span>` : ''}<small>${esc(t.label || fmtCite(t.cite))}</small>
       <span class="bar-meter seen"><span style="width:${Math.round(100 * tseen / tq.length)}%"></span></span></span>
       <span class="row"><small>${tseen}/${tq.length} seen · ${ta.pct == null ? '—' : ta.pct + '%'}</small>
       <button class="btn ghost" data-topic="${t.id}" data-ex="${examOf(tq[0])}">Drill</button>${coreBtn(tq, t.id, '', examOf(tq[0]))}</span>${fold ? `</summary><div class="meta tfhint">${subs0.length} sections</div>` : '</div>'}`;
