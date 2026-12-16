@@ -1,4 +1,4 @@
-TOPICS.push({id:'FG', name:'Figure drills: his PollEV, Jeopardy and review figures', prof:'Gottlieb', lecture:'FG',
+TOPICS.push({label:"His polls, review slides and Jeopardy (9/30)", id:'FG', name:'Figure drills: his PollEV, Jeopardy and review figures', prof:'Gottlieb', lecture:'FG',
   cite:'PollEV_s.pdf; Pharmacodynamics reviews.pdf; Jeopardy 9/30; Part 3',
   subs:[
     {id:'read', name:'Read the figure', cite:'PollEV_s.pdf pages 2–5; Jeopardy 9/30'},

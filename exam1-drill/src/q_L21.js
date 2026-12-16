@@ -9,7 +9,7 @@
 // other guidelines, ClinPGx, future directions), then the "Pharmacogenomics Questions Drug Labels Worksheet": trastuzumab
 // (items 1-8), carbamazepine and abacavir (items 1-2 and the item 3 set-up). The recording ends mid-sentence in the HLA-B
 // discussion. Questions she put to the room are tagged "inclass"; label-based items carry the tag "label".
-TOPICS.push({id:"L21", name:"Day 21: Pharmacogenomics resources (FDA tables, CPIC, warfarin guideline) and the drug-label worksheet", prof:"Smith", lecture:"L21",
+TOPICS.push({label:"Class 10/27 · resources pages 2–20, CPIC warfarin guideline, FDA labels", id:"L21", name:"Day 21: Pharmacogenomics resources (FDA tables, CPIC, warfarin guideline) and the drug-label worksheet", prof:"Smith", lecture:"L21",
   cite:"Day 21 (10/27) — PGx-Resources-and-Cases-Students-Fall-2026.pdf (taught pp. 2-20); transcript 10/27; CPIC warfarin guideline 2017 update; FDA labels: Herceptin (trastuzumab), Tegretol (carbamazepine), Ziagen (abacavir); Pharmacogenomics Questions Drug Labels Worksheet",
   subs:[
     {id:"fda-assoc", name:"FDA Table of Pharmacogenetic Associations", cite:"PGx-Resources-and-Cases-Students-Fall-2026.pdf slides 'FDA Tables of Pharmacogenetic Associations' 1-3 (pp. 3-5); (T) 10/27"},

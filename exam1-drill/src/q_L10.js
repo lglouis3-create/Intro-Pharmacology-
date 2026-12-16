@@ -1,4 +1,4 @@
-TOPICS.push({id:"L10", name:"Day 10: adrenergic receptors, indirect-acting drugs, α1 and α2", prof:"Gottlieb", lecture:"L10",
+TOPICS.push({label:"Class 10/6 · adrenergic slides 1–32", id:"L10", name:"Day 10: adrenergic receptors, indirect-acting drugs, α1 and α2", prof:"Gottlieb", lecture:"L10",
   cite:"Day 10 (10/6) — PCOL-Adrenergic_PCOL-26s_PTII_pptx.pdf (slides 1–32 taught)",
   subs:[
     {id:"rec", name:"Adrenergic receptors and their G proteins", cite:"slides 2–3"},

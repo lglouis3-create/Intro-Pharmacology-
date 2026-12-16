@@ -3,7 +3,7 @@
 // follow-up on 10/20 (transcript 10/20); then the key itself, Readingguideforoutofhospitalguidelines2026KEY.docx
 // (two columns: Calcium Channel Blockers and Beta Blockers; questions 1 to 5, with question 2 split into lettered parts).
 // Her rule (10/20): "So what I have in my table in the key is sufficient." Every answer below is keyed on the key's wording.
-TOPICS.push({id:"GRG3", name:"Out-of-hospital guideline reading guide (her key)", prof:"Smith", lecture:"GRG3",
+TOPICS.push({label:"Her reading guide key; class 10/19 and 10/20", id:"GRG3", name:"Out-of-hospital guideline reading guide (her key)", prof:"Smith", lecture:"GRG3",
   cite:"Readingguideforoutofhospitalguidelines2026KEY.docx; transcript 10/19 (her walk-through of the key) and 10/20",
   subs:[
     {id:"ccb", name:"Calcium channel blockers: her key, questions 1 to 5", cite:"Readingguideforoutofhospitalguidelines2026KEY.docx, Calcium Channel Blockers column"},

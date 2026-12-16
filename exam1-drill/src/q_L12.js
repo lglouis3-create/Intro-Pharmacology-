@@ -1,4 +1,4 @@
-TOPICS.push({id:"L12", name:"Day 12: renin–angiotensin–aldosterone system (RAAS)", prof:"Gottlieb", lecture:"L12",
+TOPICS.push({label:"Class 10/8 · RAAS slides 1–30", id:"L12", name:"Day 12: renin–angiotensin–aldosterone system (RAAS)", prof:"Gottlieb", lecture:"L12",
   cite:"Day 12 (10/8) — PCOL-RAAS_26s.pdf (slides 1–30 taught; slide 31 Jeopardy)",
   subs:[
     {id:"casc", name:"The cascade: angiotensinogen to AT1 and AT2", cite:"slides 1–3"},

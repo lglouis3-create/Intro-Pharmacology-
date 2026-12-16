@@ -6,7 +6,7 @@
 //    Frequencies’ (p. 9). 10/22 (L19) recaps p. 9 and starts new material at ‘Monogenic and Polygenic Effects’ (p. 10).
 // Readings: not discussed on 10/21 beyond "These are also listed in your Dipiro textbook on pharmacogenomics"; no reading questions.
 // The deck copy carries a student's handwritten notes; they are not her slides and are not a source. See notes/L18.md.
-TOPICS.push({id:"L18", name:"Day 18: Pharmacogenomics nomenclature, types of variants, genotype-guided dosing", prof:"Smith", lecture:"L18",
+TOPICS.push({label:"Class 10/21 · intro pages 22–41 and examples pages 5–9, transcript", id:"L18", name:"Day 18: Pharmacogenomics nomenclature, types of variants, genotype-guided dosing", prof:"Smith", lecture:"L18",
   cite:"Day 18 (10/21) — Intro to PGx Lecture Students Fall 2026.pdf (pp. 22–41) and PGx-Examples-Students-Fall-2026.pdf (pp. 5–9); transcript 10/21",
   subs:[
     {id:"nomen", name:"Naming variants: allele numeric/alphabetic and SNP nomenclature", cite:"Intro to PGx slides ‘Polymorphism Nomenclature’ (p. 22) to ‘SNP Nomenclature’ (p. 24); (T) 10/21"},

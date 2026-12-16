@@ -2,7 +2,7 @@
 // Sources, in her order of authority: the 10/28 Echo transcript (auto-captions; a garbled caption is paraphrased, never
 // quoted), then ADE-Lecture-Students-2026.pdf (taught pp. 2-27, then pp. 30, 32, 33), DDI Lecture Students 2026 (1).pdf
 // (taught pp. 2-30; p. 31 left to read) and the one-page Naranjo Algorithm. Handwriting on the posted decks is a student's.
-TOPICS.push({id:"L22", name:"Day 22: Adverse drug events and drug-drug interactions", prof:"Smith", lecture:"L22",
+TOPICS.push({label:"Class 10/28 · adverse event and interaction slides, transcript", id:"L22", name:"Day 22: Adverse drug events and drug-drug interactions", prof:"Smith", lecture:"L22",
   cite:"Day 22 (10/28) — ADE-Lecture-Students-2026.pdf; DDI Lecture Students 2026 (1).pdf; Naranjo Algorithm; transcript 10/28",
   subs:[
     {id:"ade-types", name:"Types of adverse drug events", cite:"ADE-Lecture-Students-2026.pdf pp. 4-9; (T) 10/28"},

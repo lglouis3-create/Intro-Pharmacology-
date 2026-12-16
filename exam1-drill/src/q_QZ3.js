@@ -5,7 +5,7 @@
 // 10/13, 10/14, 10/19; the decks Toxic Responses Students Fall 2026 WCAG21A.pdf and Treating Poisonings Students Fall 2026
 // WCAG2,1A_pptx.pdf; and her poisoning table key PoisoningTreatmentTable2026KEY.pdf. Where the recorded answer and her
 // words differ, both are in the note. One sub per quiz (quiz1, quiz2, quiz3); test.js and style_check.js treat a quiz-tagged item in these subs as verbatim, so the original option wording stays.
-TOPICS.push({id:'QZ3', name:'Quizzes (verbatim)', prof:'Smith', lecture:'QZ3', cite:'Smith_Practice_Quiz_1_-_Principles_of_Toxicology.pdf; Smith_Quizzes_1-3_QA.pdf',
+TOPICS.push({label:"Her practice quiz and quizzes 1–3", id:'QZ3', name:'Quizzes (verbatim)', prof:'Smith', lecture:'QZ3', cite:'Smith_Practice_Quiz_1_-_Principles_of_Toxicology.pdf; Smith_Quizzes_1-3_QA.pdf',
   subs:[
     {id:'quiz1', name:'Quiz 1: Principles of Toxicology', cite:'Smith_Practice_Quiz_1_-_Principles_of_Toxicology.pdf (her released key)'},
     {id:'quiz2', name:'Quiz 2: Toxic Responses', cite:'Smith_Quizzes_1-3_QA.pdf pp. 3–4'},

@@ -2,6 +2,11 @@
 
 Newest first. The build embeds this file; the Topics page shows what is new since your last visit, and the Progress page shows all of it. Keep each bullet to one short line.
 
+## 2026-12-16 (Shorter tab bar)
+
+- The tab bar shows Topics, Quiz, Exam sim, Weak spots and Guides; the other pages and the theme are under More.
+- Topic lines say which class and slides they cover instead of file names.
+
 ## 2026-11-02 (Wide iPad)
 
 - On 13-inch iPads in landscape and wide laptops the page uses up to 1260 px.

@@ -3,7 +3,7 @@
 // then the two decks she lectured from: Toxic Responses Students Fall 2026 WCAG21A.pdf (finished on 10/14 from the organ-specific
 // slides onward) and Treating Poisonings Students Fall 2026 WCAG2,1A_pptx.pdf (started on 10/14, stopped at the guideline list).
 // Neither deck prints slide numbers, so every cite names the slide title. See notes/L15.md.
-TOPICS.push({id:"L15", name:"Day 15: Toxic responses (organ-specific) and treating poisonings I", prof:"Smith", lecture:"L15",
+TOPICS.push({label:"Class 10/14 · toxic responses and poisoning slides, transcript", id:"L15", name:"Day 15: Toxic responses (organ-specific) and treating poisonings I", prof:"Smith", lecture:"L15",
   cite:"Day 15 (10/14) — Toxic Responses Students Fall 2026 WCAG21A.pdf; Treating Poisonings Students Fall 2026 WCAG2,1A_pptx.pdf; transcript 10/14",
   subs:[
     {id:"pulm", name:"Pulmonary toxicity: why the lungs are susceptible; acute vs chronic", cite:"slides ‘Pulmonary Toxicity – Why are lungs susceptible?’, ‘Types of Pulmonary Toxicity’; (T) 10/14"},

@@ -19,15 +19,19 @@ const out = path.join(__dirname, '..', course.match(/output:\s*'([^']+)'/)[1]);
   // the flows below drive Exam 1 items: study Exam 1 with Smith focus off (focus is on by default and shows Exam 3 only)
   await page.evaluate(() => { localStorage.setItem(COURSE.ns + ':exam', '1'); localStorage.setItem(COURSE.ns + ':focus', '0'); }); await page.reload();
   const fail = m => { console.log('FAIL', m); process.exitCode = 1; };
+  // a tab is on the strip or in the More menu (design check 12/16): open the menu first when it is in there
+  const tab = async v => {
+    if (!(await page.$(`#nav button[data-v="${v}"]`)) && await page.$(`#navmenu button[data-v="${v}"]`) && await page.evaluate(() => document.getElementById('navmenu').hidden)) await page.click('#navmore');
+    await page.click(`#nav button[data-v="${v}"], #navmenu button[data-v="${v}"]`);
+  };
   for (const v of ['topics', 'quiz', 'weak', 'exam', 'graphs', 'map', 'ref', 'tell', 'guide', 'data']) {
-    const b = await page.$(`nav button[data-v="${v}"]`);
-    if (!b) { if (v !== 'guide') fail('no nav button ' + v); continue; }
-    await b.click();
+    if (!(await page.$(`#nav button[data-v="${v}"], #navmenu button[data-v="${v}"]`))) { if (v !== 'guide') fail('no nav button ' + v); continue; }
+    await tab(v);
     const txt = await page.textContent('#view');
     if (!txt || txt.trim().length < 20) fail('view ' + v + ' rendered empty');
   }
   // quiz: answer 40 questions, alternating confidence
-  await page.click('nav button[data-v="topics"]');
+  await tab('topics');
   await page.click('#due');
   let multiSeen = 0, answered = 0;
   for (let i = 0; i < 40; i++) {
@@ -47,11 +51,11 @@ const out = path.join(__dirname, '..', course.match(/output:\s*'([^']+)'/)[1]);
   await page.keyboard.press('Enter');
   if ((await page.textContent('#view')) === before) fail('Enter did not advance the quiz');
   // last-updated stamp present (in the header, once; the Topics page no longer repeats it)
-  await page.click('nav button[data-v="topics"]');
+  await tab('topics');
   if (!/updated \w+ \d+, \d{4}/.test(await page.textContent('#apptitle'))) fail('last-updated stamp missing from the header');
   if (/Last updated/.test(await page.textContent('#view')) || (await page.$$('#view h2')).length) fail('Topics repeats the header title or stamp');
   // terms: glossary renders figures, flashcard flips and grades, quiz starts
-  await page.click('nav button[data-v="terms"]');
+  await tab('terms');
   if (!(await page.$$('.term')).length) fail('glossary shows no terms');
   if (!(await page.$$('figure.fig svg')).length) fail('glossary shows no figures');
   await page.click('[data-mode="flash"]'); await page.click('#fcshow');
@@ -64,13 +68,13 @@ const out = path.join(__dirname, '..', course.match(/output:\s*'([^']+)'/)[1]);
   // reopening a topic after a miss does not start on the same question
   let rep = 0;
   for (let i = 0; i < 8; i++) {
-    await page.click('nav button[data-v="topics"]'); await page.click('[data-topic="L02"]');
+    await tab('topics'); await page.click('[data-topic="L02"]');
     const first = await page.evaluate(() => Q.cur.id);
     const wrong = await page.evaluate(() => Q.cur.options.findIndex(o => !o.correct));
     await page.waitForTimeout(380);   // a tap within 350 ms of a new question is taken as the tail of a double tap
     await page.click(`[data-o="${wrong}"]`); const ck3 = await page.$('#check'); if (ck3) await ck3.click();
     await (await page.$('[data-c]')).click();
-    await page.click('nav button[data-v="topics"]'); await page.click('[data-topic="L02"]');
+    await tab('topics'); await page.click('[data-topic="L02"]');
     if ((await page.evaluate(() => Q.cur.id)) === first) rep++;
   }
   if (rep) fail(`reopened topic repeated the last question ${rep} of 8 times`);
@@ -81,10 +85,10 @@ const out = path.join(__dirname, '..', course.match(/output:\s*'([^']+)'/)[1]);
     if (!(await page.$('.stemfig svg'))) fail('graph question did not draw its plot in the stem');
   }
   // weak spots now populated
-  await page.click('nav button[data-v="weak"]');
+  await tab('weak');
   if (!(await page.textContent('#view')).includes('By topic')) fail('weak spots did not populate');
   // exam: smallest length, answer all, submit
-  await page.click('nav button[data-v="exam"]');
+  await tab('exam');
   await page.click('#startx');
   const total = await page.$$eval('.grid button', b => b.length);
   const nTerm = await page.evaluate(() => EX.qs.filter(id => byId[id].skill === 'term').length);
@@ -99,10 +103,10 @@ const out = path.join(__dirname, '..', course.match(/output:\s*'([^']+)'/)[1]);
   if (!/Exam result: \d+\/\d+/.test(res)) fail('exam result not shown');
   // persistence across reload
   await page.reload();
-  await page.click('nav button[data-v="data"]');
+  await tab('data');
   if (!/ answers /.test(await page.textContent('#view'))) fail('progress page missing counts');
   // question map: every pool question has a tile; answered ones are marked; a tile opens its question
-  await page.click('nav button[data-v="map"]');
+  await tab('map');
   const mp = await page.evaluate(() => ({tiles: document.querySelectorAll('.qt[data-q]').length, marked: document.querySelectorAll('.qt.right[data-q], .qt.wrong[data-q]').length, unseen: document.querySelectorAll('.qt.unseen[data-q]').length}));
   if (mp.tiles !== mp.marked + mp.unseen) fail('map tiles do not add up: ' + JSON.stringify(mp));
   if (mp.marked < 1) fail('map shows no answered questions after a quiz');
@@ -112,7 +116,7 @@ const out = path.join(__dirname, '..', course.match(/output:\s*'([^']+)'/)[1]);
   await page.click('.qt[data-q]');
   if (!(await page.$('.opt'))) fail('map tile did not open a question');
   // graphs: one card per registered figure; Drill opens a question on that figure with its image
-  await page.click('nav button[data-v="graphs"]');
+  await tab('graphs');
   const gc = await page.evaluate(() => ({cards: document.querySelectorAll('.gcard').length, reg: typeof GRAPHS === 'undefined' ? 0 : GRAPHS.length}));
   if (gc.reg && gc.cards !== gc.reg) fail('graphs cards do not match the registry: ' + JSON.stringify(gc));
   if (gc.reg) {
@@ -122,10 +126,10 @@ const out = path.join(__dirname, '..', course.match(/output:\s*'([^']+)'/)[1]);
     if (!(await page.$('.gread'))) fail('graph drill answer shows no figure reading');
   }
   // flags and the all-on-one-page layout
-  await page.click('nav button[data-v="quiz"]');
+  await tab('quiz');
   await page.click('[data-flag]');
   if (!(await page.evaluate(() => Object.keys(S.flags).length))) fail('flag button did not flag the question');
-  await page.click('nav button[data-v="topics"]');
+  await tab('topics');
   if (!(await page.$('#drillflag'))) fail('topics page shows no flagged drill after flagging');
   await page.click('[data-layout="all"]');
   await (await page.$$('[data-topic]'))[0].click();
@@ -134,11 +138,11 @@ const out = path.join(__dirname, '..', course.match(/output:\s*'([^']+)'/)[1]);
   const logBefore = await page.evaluate(() => S.log.length);
   await page.evaluate(() => { const c = [...document.querySelectorAll('.qcard')].find(x => !x.querySelector('[data-check]') && x.querySelector('[data-o]')); c.querySelector('[data-o]').click(); });
   if ((await page.evaluate(() => S.log.length)) !== logBefore + 1) fail('all-on-one-page answer was not recorded');
-  await page.click('nav button[data-v="map"]'); await page.click('[data-show="flagged"]');
+  await tab('map'); await page.click('[data-show="flagged"]');
   if (!(await page.$('.qt.flagged'))) fail('question map flagged filter shows no flagged tile');
-  await page.click('nav button[data-v="topics"]'); await page.click('[data-layout="one"]');
+  await tab('topics'); await page.click('[data-layout="one"]');
   // regressions: Enter on a finished pass records nothing; a flag on the exam result keeps the result; profile switch with an exam open throws nothing
-  await page.click('nav button[data-v="map"]'); await page.click('.qt[data-q]');
+  await tab('map'); await page.click('.qt[data-q]');
   await page.waitForTimeout(380);   // a tap within 350 ms of a new question is taken as the tail of a double tap
   const o1 = await page.$('[data-o]'); if (o1) { await o1.click(); const ck4 = await page.$('#check'); if (ck4) await ck4.click(); }
   const c1 = await page.$('[data-c]'); if (c1) await c1.click();
@@ -146,23 +150,23 @@ const out = path.join(__dirname, '..', course.match(/output:\s*'([^']+)'/)[1]);
   await page.keyboard.press('Enter'); await page.keyboard.press('Enter');
   if ((await page.evaluate(() => S.log.length)) !== logN) fail('Enter on the finished pass recorded an answer');
   // (the submitted paper above is kept across the reload, on its result page: start afresh)
-  await page.click('nav button[data-v="exam"]'); { const nx0 = await page.$('#newx'); if (nx0) await nx0.click(); }
+  await tab('exam'); { const nx0 = await page.$('#newx'); if (nx0) await nx0.click(); }
   await page.click('[data-layout="all"]'); await page.click('#startx');
   await page.waitForTimeout(380);   // a tap within 350 ms of a new question is taken as the tail of a double tap
   await page.click('.qcard [data-o]'); await page.click('#submit');
   if (!/Exam result/.test(await page.textContent('#view'))) fail('exam all-on-one-page did not submit');
   await page.click('[data-flag]');
   if (!/Exam result/.test(await page.textContent('#view'))) fail('flag on the exam result replaced the result page');
-  await page.click('nav button[data-v="topics"]'); await page.click('[data-layout="one"]');
+  await tab('topics'); await page.click('[data-layout="one"]');
   // a finished paper stays on its result page until "New exam"
-  await page.click('nav button[data-v="exam"]');
+  await tab('exam');
   if (!/Exam result/.test(await page.textContent('#view'))) fail('returning to the exam tab after submitting did not show the result');
   await page.click('#newx'); await page.click('#startx');
-  await page.click('nav button[data-v="data"]'); await page.fill('#prof', 'other'); await page.click('#setprof');
+  await tab('data'); await page.fill('#prof', 'other'); await page.click('#setprof');
   await page.waitForTimeout(1500);
   await page.fill('#prof', 'default'); await page.click('#setprof');
   // explain-more link: jumps to a page section and the back button restores the question
-  await page.click('nav button[data-v="quiz"]');
+  await tab('quiz');
   await page.waitForTimeout(380);   // a tap within 350 ms of a new question is taken as the tail of a double tap
   { const o5 = await page.$('[data-o]'); if (o5) await o5.click(); const ck5 = await page.$('#check'); if (ck5) await ck5.click(); }
   const jl = await page.$('[data-jump]');
@@ -176,19 +180,21 @@ const out = path.join(__dirname, '..', course.match(/output:\s*'([^']+)'/)[1]);
     await page.click('#backbtn');
     if ((await page.evaluate(() => CUR)) !== 'quiz' || (await page.evaluate(() => Q.cur.id)) !== qid) fail('back button did not return to the same question');
   }
-  // theme control
+  // theme control (it sits in the More menu)
+  await page.click('#navmore');
   await page.selectOption('#theme', 'dark');
   if ((await page.getAttribute('html', 'data-theme')) !== 'dark') fail('theme select did not apply dark');
   await page.selectOption('#theme', 'system');
   if (await page.getAttribute('html', 'data-theme')) fail('system theme left data-theme set');
+  await page.keyboard.press('Escape');
   // phone width: no horizontal scroll on any view
   await page.setViewportSize({width: 375, height: 800});
   for (const v of ['topics', 'ref', 'tell', 'exam', 'weak', 'map', 'graphs', 'data']) {
-    await page.click(`nav button[data-v="${v}"]`);
+    await tab(v);
     const over = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
     if (over > 1) fail(`horizontal scroll on ${v} at 375px (${over}px)`);
   }
-  await page.click('nav button[data-v="tell"]');
+  await tab('tell');
   const stacked = await page.evaluate(() => { const td = document.querySelector('table.stack tbody td'); return td && getComputedStyle(td).display === 'block' && td.getAttribute('data-label'); });
   if (!stacked) fail('tables do not stack at phone width');
   // ---- regressions (engine review, 10/10) ----
@@ -221,12 +227,12 @@ const out = path.join(__dirname, '..', course.match(/output:\s*'([^']+)'/)[1]);
   });
   if (bi.err || bi.inj || bi.n !== 1) fail('bad import: ' + JSON.stringify(bi));
   // opening a question from deep in a long page starts at the top
-  await page.click('nav button[data-v="tell"]');
+  await tab('tell');
   await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
   await page.evaluate(() => [...document.querySelectorAll('[data-q] a')].pop().click());
   if (await page.evaluate(() => scrollY) > 0) fail('a question opened from the Tell apart page kept the old scroll position');
   // a ladder chip works in a quiz while an exam waits in the background; the review's back button returns to the result
-  await page.click('nav button[data-v="exam"]'); await page.click('#startx');
+  await tab('exam'); await page.click('#startx');
   const lad = await page.evaluate(() => {
     CUR = 'map';   // left the exam page (the exam is kept)
     const lq = QUESTIONS.find(q => q.ladder && !q.multi && !q.type && ladderQs(q.ladder).length > 1); if (!lq) return 'skip';
@@ -235,7 +241,7 @@ const out = path.join(__dirname, '..', course.match(/output:\s*'([^']+)'/)[1]);
     return /^Ladder/.test(Q.label) && EX && !EX.done;
   });
   if (lad === false) fail('ladder chip ignored while an exam was kept in the background');
-  await page.click('nav button[data-v="exam"]');
+  await tab('exam');
   const nv = await page.evaluate(() => { const k = EX.qs.findIndex(id => byId[id].multi); if (k >= 0) EX.ans[EX.qs[k]] = []; submitExam(); return k >= 0 ? byId[EX.qs[k]].stem : null; });
   if (nv) { const v = await page.evaluate(s => [...document.querySelectorAll('#view .card')].find(c => c.querySelector('.stem') && c.querySelector('.stem').textContent === s).querySelector('.verdict').textContent, nv); if (!/Not answered/.test(v)) fail('an emptied select-all was graded "' + v + '", not "Not answered"'); }
   await page.click('#view [data-jump]'); await page.click('#backbtn');
@@ -245,11 +251,11 @@ const out = path.join(__dirname, '..', course.match(/output:\s*'([^']+)'/)[1]);
   await page.keyboard.press('a');
   if (!(await page.evaluate(() => Q.answered))) fail('letter shortcut ignored while a tab had focus');
   // filter chips are buttons; pictures are attached after a page is built
-  await page.click('nav button[data-v="topics"]');
+  await tab('topics');
   if (await page.$('span.chip[data-sk], span.chip[data-show], span.chip[data-mode], span.chip[data-n]')) fail('a filter chip is not a button');
-  for (const v of ['guide', 'graphs']) { await page.click(`nav button[data-v="${v}"]`); if (await page.evaluate(() => document.querySelectorAll('#view img[data-img]:not([src])').length)) fail(v + ': a figure has no picture'); }
+  for (const v of ['guide', 'graphs']) { await tab(v); if (await page.evaluate(() => document.querySelectorAll('#view img[data-img]:not([src])').length)) fail(v + ': a figure has no picture'); }
   // step-throughs in the guide: six drawings, Next moves one step, the dots jump
-  await page.click('nav button[data-v="guide"]');
+  await tab('guide');
   { const n = await page.evaluate(() => document.querySelectorAll('#view figure.step3').length); if (n < 6) fail('guide: ' + n + ' step-throughs (want 6)');
     const r = await page.evaluate(() => { const f = document.querySelector('#view figure.step3[data-s3="haplotype"]'); f.closest('details') && (f.closest('details').open = true); f.querySelector('[data-s3go="1"]').click();
       const g = document.querySelector('#view figure.step3[data-s3="haplotype"]'); const a = g.dataset.i; g.querySelector('[data-s3to="5"]').click();
@@ -279,7 +285,7 @@ const out = path.join(__dirname, '..', course.match(/output:\s*'([^']+)'/)[1]);
   });
   if (e2.length) fail('Exam 2: ' + e2.join('; '));
   // every Why? button on the Exam 2 reference fills its group's explanation box
-  await page.click('nav button[data-v="ref"]');
+  await tab('ref');
   const xb = await page.evaluate(() => [...document.querySelectorAll('details[data-ex="2"] [data-xpick]')].filter(w => { w.click(); const o = document.querySelector(`[data-xout="${w.dataset.xpick.split(':')[0]}"]`); return !o || o.textContent.trim().length < 20; }).map(w => w.dataset.xpick));
   if (xb.length) fail('Why? buttons with no explanation: ' + xb.join(', '));
   // ---- regressions from the student audit (10/10) ----
@@ -293,14 +299,14 @@ const out = path.join(__dirname, '..', course.match(/output:\s*'([^']+)'/)[1]);
   if (!fl.moved || !fl.flagged) fail('Enter after Flag: ' + JSON.stringify(fl));
   await page.evaluate(id => toggleFlag(id), fid);
   // B3: the "Studying for" chip of the exam already studied keeps the drill; the other exam's chip ends a drill of this exam
-  await page.click('nav button[data-v="topics"]');
+  await tab('topics');
   const keepQ = await page.evaluate(() => { const q0 = Q; document.querySelector('[data-exsw="2"]').click(); const same = Q === q0; document.querySelector('[data-exsw="1"]').click(); const gone = Q === null; document.querySelector('[data-exsw="2"]').click(); return same && gone; });
   if (!keepQ) fail('Studying-for chip: drill kept/ended wrongly');
   // C12: the skill filter applies to "Study what is due"
   const sk = await page.evaluate(() => { document.querySelector('[data-sk="recall"]').click(); document.getElementById('due').click(); const ok = Q.list.every(q => q.skill === 'recall'); FILT.skill = 'all'; return ok; });
   if (!sk) fail('skill filter ignored by Study what is due');
   // C1: a map tile opens its question with a way back, and the finished one-question drill offers it too
-  await page.click('nav button[data-v="map"]'); await page.click('details[open] .qt[data-q]');
+  await tab('map'); await page.click('details[open] .qt[data-q]');
   if (!/map/.test(await page.textContent('#backbtn').catch(() => ''))) fail('map tile question has no back button');
   await page.waitForTimeout(380);   // a tap within 350 ms of a new question is taken as the tail of a double tap
   { const o = await page.$('[data-o]'); if (o) await o.click(); const ck = await page.$('#check'); if (ck) await ck.click(); const c = await page.$('[data-c]'); if (c) await c.click(); }
@@ -325,28 +331,28 @@ const out = path.join(__dirname, '..', course.match(/output:\s*'([^']+)'/)[1]);
   const c8 = await page.evaluate(() => { const g = GR.find(x => x.exam === 2); if (!g) return true; const q = graphQs(g).find(x => x.options && x.options.some(o => !o.correct && o.miss)); if (!q) return true; const wrong = q.options.findIndex(o => !o.correct && o.miss); const h = graphFeedback(q, {ok: false, picked: wrong}), skip = (h.match(/<div class="gskip">[\s\S]*?<\/div>/) || [''])[0]; return skip && !/curve/i.test(skip) && /tracing/.test(h); });
   if (!c8) fail('Exam 2 tracing feedback uses curve wording');
   // K2, K3: dates read "Oct 9, 2026"; tiers in order
-  await page.click('nav button[data-v="data"]');
+  await tab('data');
   if (/\b\d{4}-\d{2}-\d{2}\b/.test(await page.textContent('#view'))) fail('change log shows ISO dates');
   const k3 = await page.evaluate(() => { EX = {exam: 2, qs: examPool().filter(q => q.level && q.options && !q.type).slice(0, 30).concat(examPool().filter(q => !q.level && q.options && !q.type).slice(0, 2)).map(q => q.id), ans: {}, done: true, score: 0, i: 0}; CUR = 'exam'; examResult(); const h = [...document.querySelectorAll('h3')].find(x => x.textContent === 'By tier'); const rows = h ? [...h.nextElementSibling.querySelectorAll('tbody td:first-child')].map(td => td.textContent) : []; endExam(); return rows.join(','); });
   if (k3 && !/^(Tier 1,)?(Tier 2,)?(Tier 3,)?(No tier)?$/.test(k3)) fail('By tier rows out of order: ' + k3);
   // C7: the all-on-one-page exam keeps its clock bar in sight
-  await page.click('nav button[data-v="topics"]'); await page.click('[data-layout="all"]');
-  await page.click('nav button[data-v="exam"]'); await page.click('#startx');
+  await tab('topics'); await page.click('[data-layout="all"]');
+  await tab('exam'); await page.click('#startx');
   await page.evaluate(() => window.scrollTo(0, 3000));
   const c7 = await page.evaluate(() => { const r = document.querySelector('.xhead').getBoundingClientRect(); return r.top >= 0 && r.bottom < innerHeight; });
   if (!c7) fail('exam clock bar scrolled off screen');
-  await page.evaluate(() => { endExam(); S.layout = 'one'; save(); }); await page.click('nav button[data-v="topics"]');
+  await page.evaluate(() => { endExam(); S.layout = 'one'; save(); }); await tab('topics');
   // phone: compact header (C2), denser map (C15), read-strips fit (K10), a Why? card scrolls into view
   await page.setViewportSize({width: 375, height: 800});
-  await page.click('nav button[data-v="topics"]');
+  await tab('topics');
   const hh = await page.evaluate(() => document.querySelector('header').getBoundingClientRect().height);
   if (hh > 110) fail('phone header is ' + Math.round(hh) + ' px tall');
-  await page.click('nav button[data-v="map"]');
+  await tab('map');
   const cols = await page.evaluate(() => getComputedStyle(document.querySelector('details[open] .qgrid')).gridTemplateColumns.split(' ').length);
   if (cols < 2) fail('question map shows one tile per row on a phone');
   await page.evaluate(() => { const b = document.createElement('div'); b.id = 'rs'; b.innerHTML = '<table class="readstrip"><tr><th>Receptor</th><th>Agonist</th><th>Antagonist</th><th>Where</th></tr><tr><td>muscarinic-M3-receptor-on-smooth-muscle</td><td>bethanechol-pilocarpine-carbachol</td><td>atropine-scopolamine-ipratropium</td><td>bladder-gut-bronchi-eye</td></tr></table>'; document.querySelector('.card').appendChild(b); });
   if (await page.evaluate(() => { const t = document.querySelector('#rs table'); return t.getBoundingClientRect().width > t.parentElement.getBoundingClientRect().width + 1; })) fail('read-strip table wider than its box on a phone');
-  await page.click('nav button[data-v="ref"]');
+  await tab('ref');
   await page.evaluate(() => { const w = document.querySelector('details[open] [data-xpick]'); w.scrollIntoView(); w.click(); });
   await page.waitForTimeout(1200);
   const wy = await page.evaluate(() => { const w = document.querySelector('details[open] [data-xpick]'); const o = document.querySelector(`[data-xout="${w.dataset.xpick.split(':')[0]}"]`); return o.getBoundingClientRect().top - document.querySelector('header').getBoundingClientRect().height; });
@@ -500,7 +506,7 @@ const out = path.join(__dirname, '..', course.match(/output:\s*'([^']+)'/)[1]);
   const kept = await page.evaluate(c => S.c && S.c[c] && S.c[c].s, wk.c1);
   if (kept !== 'struggling') fail('reload lost the concept record (' + kept + ')');
   await page.setViewportSize({width: 375, height: 800});
-  await page.click('nav button[data-v="weak"]');
+  await tab('weak');
   const wover = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
   if (wover > 1) fail('horizontal scroll on Weak spots with concept cards at 375px (' + wover + 'px)');
   if (!(await page.$('.wcard'))) fail('no concept card at phone width');
@@ -508,8 +514,8 @@ const out = path.join(__dirname, '..', course.match(/output:\s*'([^']+)'/)[1]);
   await page.evaluate(ex => { S = normalize({q: {}, log: []}); save(); store.set(EXAM_KEY, ex || '2'); }, wk.keepEx);
   // ---- regressions from the independent audit (10/11) ----
   // 1: a paper in progress survives a reload: same questions, same answers, clock still counting; an expired one is submitted
-  await page.click('nav button[data-v="topics"]'); await page.click('[data-layout="one"]');
-  await page.click('nav button[data-v="exam"]'); await page.click('#startx');
+  await tab('topics'); await page.click('[data-layout="one"]');
+  await tab('exam'); await page.click('#startx');
   const px = await page.evaluate(() => { for (let k = 0; k < 3; k++) { EX.i = k; renderExam(); document.querySelector('[data-o]').click(); } return {qs: EX.qs.slice(), ans: Object.assign({}, EX.ans), ends: EX.ends, saved: !!localStorage.getItem(EXKEY())}; });
   if (!px.saved || Object.keys(px.ans).length !== 3) fail('exam not saved after answering: ' + JSON.stringify({saved: px.saved, n: Object.keys(px.ans).length}));
   await page.reload();
@@ -586,7 +592,7 @@ const out = path.join(__dirname, '..', course.match(/output:\s*'([^']+)'/)[1]);
   // 11: Scenes: 15 scenes under the Exam 2 group with a cite each, the TOC chips and jump() land on a scene, a mode pick
   //     updates the title and steps, Play toggles, 390 px has no horizontal scroll, and with no clip the device voice reads
   //     the script while the clock runs once and holds at the end
-  await page.click('nav button[data-v="scenes"]');
+  await tab('scenes');
   const sc1 = await page.evaluate(() => { const secs = [...document.querySelectorAll('.sc-scene')]; const d = document.querySelector('details[data-ex="2"]'); return {n: secs.length, ids: secs.map(s => s.id), toc: document.querySelectorAll('[data-scgo]').length, inEx2: !!(d && d.querySelector('.sc-scene')), open: !!(d && d.open), canvases: document.querySelectorAll('.sc-cv').length, drawn: [...document.querySelectorAll('.sc-cv')].every(c => c.width > 0 && c.getBoundingClientRect().width > 100), cites: [...document.querySelectorAll('.sc-cite')].every(c => c.textContent.length > 20), chips: document.querySelectorAll('.sc-scene [data-nmode]').length, tiles: document.querySelectorAll('#sc-dumb .sc-org').length}; });
   if (sc1.n !== 15 || sc1.toc !== 15 || !sc1.inEx2 || !sc1.open || sc1.canvases !== 14 || !sc1.drawn || !sc1.cites || !sc1.ids.includes('sc-raas') || sc1.chips !== 45 || sc1.tiles !== 12) fail('scenes page: ' + JSON.stringify(sc1));
   await page.click('[data-scgo="raas"]'); await page.waitForTimeout(900);
@@ -633,7 +639,7 @@ const out = path.join(__dirname, '..', course.match(/output:\s*'([^']+)'/)[1]);
   // a right and a wrong tap, the redo round, name-the-drug options
   const rx1 = await page.evaluate(async () => {
     localStorage.removeItem(COURSE.ns + ':rx'); localStorage.removeItem(COURSE.ns + ':rx:miss'); go('rxq'); await new Promise(r => setTimeout(r, 200));
-    const rows = rxRows(), out = {rows: rows.length, empty: rows.filter(x => !rxRecText(x)).length, nav: !!document.querySelector('#nav [data-v="rxq"]')};
+    const rows = rxRows(), out = {rows: rows.length, empty: rows.filter(x => !rxRecText(x)).length, nav: !!document.querySelector('#nav [data-v="rxq"], #navmenu [data-v="rxq"]')};
     const cur = () => RX.queue[RX.i];
     // every drug: five distinct answers, the table's own line among them, no "None" wording left in them
     out.fiveEach = rows.every(x => { const a = rxAnswers(x); return a.length === 5 && new Set(a).size === 5 && a.includes(rxSig(x)) && a.every(t => !/^None/.test(t)); });
@@ -661,6 +667,23 @@ const out = path.join(__dirname, '..', course.match(/output:\s*'([^']+)'/)[1]);
   const pr1 = await page.evaluate(() => { store.set(COURSE.ns + ':pair', JSON.stringify({rec: '3/7'})); return storeObj(COURSE.ns + ':pair').rec; });
   if (pr1 !== '3/7') fail('pair best score as JSON: ' + pr1);
   await page.evaluate(ex => { S = normalize({q: {}, log: []}); save(); store.set(EXAM_KEY, ex || '2'); endExam(); }, wk.keepEx);
+  // design check 12/16: five tabs and More on a phone; the menu opens, Escape closes it back to its button,
+  // a page in it opens and More is marked; topic lines show no file names
+  await page.setViewportSize({width: 390, height: 844});
+  await page.evaluate(() => go('topics'));
+  const nv1 = await page.evaluate(() => ({tabs: document.querySelectorAll('#nav button[data-v]').length, more: !!document.getElementById('navmore'),
+    files: [...document.querySelectorAll('#view .topicrow small')].filter(x => /\.(pdf|docx|pptx)\b/i.test(x.textContent)).map(x => x.textContent.slice(0, 40))}));
+  if (nv1.tabs > 5 || !nv1.more) fail('tab strip: ' + JSON.stringify(nv1));
+  if (nv1.files.length) fail('topic lines still show file names: ' + nv1.files.join(' | '));
+  await page.click('#navmore');
+  if (await page.evaluate(() => document.getElementById('navmenu').hidden)) fail('More did not open its menu');
+  const mh = await page.evaluate(() => Math.min(...[...document.querySelectorAll('#navmenu button')].map(b => b.getBoundingClientRect().height)));
+  if (mh < 44) fail('a More menu item is shorter than 44px: ' + mh);
+  await page.keyboard.press('Escape');
+  if (!(await page.evaluate(() => document.getElementById('navmenu').hidden && document.activeElement && document.activeElement.id === 'navmore'))) fail('Escape did not close the More menu back to its button');
+  await tab('ref');
+  if (!(await page.evaluate(() => CUR === 'ref' && document.getElementById('navmore').classList.contains('on')))) fail('a page in the More menu did not open, or More was not marked');
+  await page.setViewportSize({width: 1100, height: 800});
   if (errors.length) fail('page errors: ' + errors.join(' | '));
   console.log(`answered ${answered} quiz items (${multiSeen} select-all), exam of ${total}`);
   console.log(`browser_test.js: ${process.exitCode ? 'FAILED' : 'passed'}`);

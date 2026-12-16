@@ -4,7 +4,7 @@
    dotted-line figure are the same images as his PollEV figures; Figure 1,
    Figure 3, the therapeutic-index curves and the two cell lines are redrawn
    from the values on his images. */
-TOPICS.push({id:'PQ', name:'His practice set (1–25)', prof:'Gottlieb', lecture:'PQ',
+TOPICS.push({label:"Practice questions 1–25, his answers", id:'PQ', name:'His practice set (1–25)', prof:'Gottlieb', lecture:'PQ',
   cite:'Practice questions 1–25, his keys',
   subs:[
     {id:'verbatim', name:'His questions, word for word', cite:'Practice questions 1–25'}

@@ -1,4 +1,4 @@
-TOPICS.push({id:'DL1', name:'Exam 1 drug list', prof:'Gottlieb', lecture:'DL1',
+TOPICS.push({label:'Exam 1 drug list, table 1 (15 drugs)', id:'DL1', name:'Exam 1 drug list', prof:'Gottlieb', lecture:'DL1',
   cite:'Exam_1_Drug_List_2026.pdf, Table 1 (15 drugs)',
   subs:[{id:'adr', name:'Adrenergic drugs', cite:'Table 1'},{id:'chol', name:'Cholinergic drugs', cite:'Table 1'},
         {id:'hist', name:'Histamine drugs', cite:'Table 1'},{id:'gaba', name:'GABA drug', cite:'Table 1'},

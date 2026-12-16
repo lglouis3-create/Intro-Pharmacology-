@@ -1,4 +1,4 @@
-TOPICS.push({id:"L08", name:"Nicotinic receptors and NMJ pharmacology", prof:"Gottlieb", lecture:"L08",
+TOPICS.push({label:"Class 10/5 · NMJ slides (started 10/1)", id:"L08", name:"Nicotinic receptors and NMJ pharmacology", prof:"Gottlieb", lecture:"L08",
   cite:"Day 8 (10/5) — PCOL-NMJ_PCOL_2026s_pptx.pdf (slides 1–18 were started 10/1)",
   subs:[
     {id:"nnm", name:"Nn vs Nm receptors: location, subunits, SOA", cite:"slides 3–6, 11"},

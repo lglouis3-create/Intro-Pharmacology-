@@ -1,4 +1,4 @@
-TOPICS.push({id:'L04', name:'Day 4: inverse agonists, allosterics, antagonists', prof:'Gottlieb', lecture:'L04',
+TOPICS.push({label:"Class 9/28 · lecture slides, part 1", id:'L04', name:'Day 4: inverse agonists, allosterics, antagonists', prof:'Gottlieb', lecture:'L04',
   cite:'Day 4 (9/28) — Pharmacodynamics-Day_4_-_5_2026s_pptx.pdf (Part 1)',
   subs:[
     {id:'recap', name:'Two-state recap: full and partial agonists', cite:'Day 3 deck slides ~31–~65 (lectured 9/28); Day 4 deck slide ~3'},

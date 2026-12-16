@@ -1,4 +1,4 @@
-TOPICS.push({id:"L07", name:"Day 7: signal transduction and the autonomic nervous system", prof:"Gottlieb", lecture:"L07",
+TOPICS.push({label:"Class 9/30 and 10/1 · autonomic nervous system slides", id:"L07", name:"Day 7: signal transduction and the autonomic nervous system", prof:"Gottlieb", lecture:"L07",
   cite:"Day 7 (9/30 second half, 10/1) — Autonomic Nervous System.pdf",
   subs:[
     {id:"gprot", name:"G proteins and the receptor quick table", cite:"slides 3–4"},

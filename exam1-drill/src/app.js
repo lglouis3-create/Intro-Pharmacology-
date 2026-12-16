@@ -39,6 +39,14 @@ function stemMedia(q) {
 /* Slide ranges are stored as "~7–~12" (every number marked approximate);
    print the mark once per range. */
 const fmtCite = s => String(s == null ? '' : s).replace(/–~/g, '–');
+/* Topics page: section sources in plain words, with no file names (the answer screen keeps the full source) */
+const PLAIN_DOCS = [['PollEV_s.pdf', 'his polls'], ['Pharmacodynamics reviews.pdf', 'review slides'], ['Readingguideforoutofhospitalguidelines2026KEY.docx', 'her reading guide key'],
+  ['beta-blocker+guideline+AAPCC+2005.pdf', 'beta blocker guideline (2005)'], ['Ca+channel+blocker+guideline+AAPCC+2005.pdf', 'calcium channel blocker guideline (2005)'],
+  ['RodriguezMozaz-EHP-2010.pdf', 'Rodriguez-Mozaz reading'], ['PGx-Examples-Students-Fall-2026.pdf', 'examples slides'], ['FurutaAnnIntMed1998.pdf', 'Furuta 1998'],
+  ['PGx-Resources-and-Cases-Students-Fall-2026.pdf', 'resources slides'], ['ADE-Lecture-Students-2026.pdf', 'adverse event slides'], ['DDI Lecture Students 2026 (1).pdf', 'interaction slides'],
+  ['PollEV’s Exam 2.pdf', 'his Exam 2 polls'], ['Smith_Practice_Quiz_1_-_Principles_of_Toxicology.pdf', 'practice quiz 1'], ['Smith_Quizzes_1-3_QA.pdf', 'quizzes 1–3'],
+  ['Smith_Quiz_4_-_Intro_to_Pharmacogenomics.pdf', 'quiz 4'], ['KeyDiscussionGuideRodriguez-MozazandWeinberg2026.docx', 'discussion guide key']];
+const plainCite = s => PLAIN_DOCS.reduce((a, [f, w]) => a.split(f).join(w), fmtCite(s)).replace(/\(T\) ?/g, 'class ');
 const BUILD = typeof BUILD_INFO === 'undefined' ? {} : BUILD_INFO;
 const fmtDate = iso => { const d = new Date(iso); return isNaN(d) ? '' : d.toLocaleDateString(undefined, {month: 'short', day: 'numeric', year: 'numeric'}); };
 // the same style with the time: "Oct 10, 2026, 4:12 AM"
@@ -192,17 +200,59 @@ function setFocus(on) {
   nav(); VIEWFN[CUR] && VIEWFN[CUR]();
 }
 const focusBtn = () => COURSE.exams.some(e => e.id === FOCUS_EXAM) ? `<button type="button" id="focusbtn" class="focusbtn ${focusOn() ? 'on' : ''}" aria-pressed="${focusOn()}" title="Show only Dr. Smith's Exam ${FOCUS_EXAM}: the other exams' sections and the Exam 3-only tabs are hidden while this is on">${focusOn() ? '★ Smith<span class="long"> focus: on</span>' : '☆ Smith<span class="long"> focus</span>'}</button>` : '';
+/* The tab strip shows five tabs and "More" (design check 12/16): the rest of the pages and the theme menu sit in
+   the More menu, which opens under its button and is outside the sideways-scrolling strip so a phone does not clip it. */
+const NAV_MAIN = ['topics', 'quiz', 'exam', 'weak', 'guide'];
+function navMenuClose(refocus) {
+  const m = document.getElementById('navmenu'), b = document.getElementById('navmore');
+  if (m) m.hidden = true; if (b) b.setAttribute('aria-expanded', 'false');
+  if (refocus && b) b.focus();
+}
+function navMenuOpen() {
+  const m = document.getElementById('navmenu'), b = document.getElementById('navmore'); if (!m || !b) return;
+  m.hidden = false; b.setAttribute('aria-expanded', 'true');
+  const r = b.getBoundingClientRect();
+  m.style.top = Math.round(r.bottom + 4) + 'px';
+  m.style.left = Math.round(Math.max(8, Math.min(r.right - m.offsetWidth, window.innerWidth - m.offsetWidth - 8))) + 'px';
+  const first = m.querySelector('button.on') || m.querySelector('button, select'); if (first) first.focus();
+}
+document.addEventListener('click', e => {
+  const m = document.getElementById('navmenu'); if (!m || m.hidden) return;
+  if (!e.target.closest('#navmenu, #navmore')) navMenuClose(false);
+});
+document.addEventListener('keydown', e => {
+  const m = document.getElementById('navmenu'); if (!m || m.hidden) return;
+  if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); navMenuClose(true); return; }
+  if (e.key === 'Tab') { setTimeout(() => { const a = document.activeElement; if (!a || (!m.contains(a) && a.id !== 'navmore')) navMenuClose(false); }, 0); return; }
+  if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+    const items = [...m.querySelectorAll('button, select')], i = items.indexOf(document.activeElement);
+    if (i < 0 || document.activeElement.tagName === 'SELECT') return;
+    e.preventDefault(); items[(i + (e.key === 'ArrowDown' ? 1 : items.length - 1)) % items.length].focus();
+  }
+}, true);
+window.addEventListener('resize', () => navMenuClose(false));
+window.addEventListener('scroll', () => { const m = document.getElementById('navmenu'); if (m && !m.hidden && !m.contains(document.activeElement)) navMenuClose(false); }, {passive: true});
 function nav() {
   const fo = focusOn();
-  $('#nav').innerHTML = focusBtn() + VIEWS.filter(([k]) => (k !== 'guide' || (typeof GUIDE_HTML !== 'undefined' && GUIDE_HTML.trim())) && (!fo || FOCUS_VIEWS.includes(k)))
-    .map(([k, l]) => `<button type="button" data-v="${k}" class="${k === CUR ? 'on' : ''}"${k === CUR ? ' aria-current="page"' : ''}>${l}</button>`).join('') + themeSelect();
+  const shown = VIEWS.filter(([k]) => (k !== 'guide' || (typeof GUIDE_HTML !== 'undefined' && GUIDE_HTML.trim())) && (!fo || FOCUS_VIEWS.includes(k)));
+  const main = shown.filter(([k]) => NAV_MAIN.includes(k)), more = shown.filter(([k]) => !NAV_MAIN.includes(k));
+  const curMore = more.find(([k]) => k === CUR);
+  const tab = ([k, l]) => `<button type="button" data-v="${k}" class="${k === CUR ? 'on' : ''}"${k === CUR ? ' aria-current="page"' : ''}>${l}</button>`;
+  $('#nav').innerHTML = focusBtn() + main.map(tab).join('')
+    + `<button type="button" id="navmore" class="${curMore ? 'on' : ''}" aria-expanded="false" aria-controls="navmenu" aria-label="More pages${curMore ? ': ' + curMore[1] + ' is open' : ''}"${curMore ? ' aria-current="page"' : ''}>More<span class="nm-cur">${curMore ? ': ' + curMore[1] : ''}</span> ▾</button>`;
+  let menu = document.getElementById('navmenu');
+  if (!menu) { menu = document.createElement('div'); menu.id = 'navmenu'; menu.setAttribute('aria-label', 'More pages'); document.body.appendChild(menu); }
+  menu.hidden = true;
+  menu.innerHTML = more.map(tab).join('') + `<label class="nm-theme">Theme ${themeSelect()}</label>`;
   const fb = $('#focusbtn'); if (fb) fb.onclick = () => setFocus(!focusOn());
-  $('#nav').querySelectorAll('button[data-v]').forEach(b => b.onclick = e => {
-    const v = b.dataset.v;
+  $('#navmore').onclick = e => { e.stopPropagation(); if (menu.hidden) navMenuOpen(); else navMenuClose(false); };
+  [...$('#nav').querySelectorAll('button[data-v]'), ...menu.querySelectorAll('button[data-v]')].forEach(b => b.onclick = e => {
+    const v = b.dataset.v, inMenu = !!b.closest('#navmenu');
+    navMenuClose(false);
     if (!go(v)) return;           // the learner chose to stay in the exam: keep the way back too
     RET.length = 0; backBtn();
-    // the nav is redrawn, so a keyboard user would lose their place: put focus back on this tab
-    if (e.detail === 0) { const nb = $('#nav').querySelector(`[data-v="${v}"]`); if (nb) nb.focus(); }
+    // the nav is redrawn, so a keyboard user would lose their place: put focus back on this tab (or on More)
+    if (e.detail === 0) { const nb = inMenu ? $('#navmore') : $('#nav').querySelector(`[data-v="${v}"]`); if (nb) nb.focus(); }
   });
   $('#theme').onchange = e => applyTheme(e.target.value);
   // on a phone the tabs scroll sideways in one row: keep the open one in sight
@@ -728,14 +778,14 @@ function vTopics() {
   const topicCard = (t, tq) => {
     const ta = acc(tq), tseen = seenCount(tq);
     const subs0 = (t.subs || []).filter(sb => tq.some(q => q.sub === sb.id)), fold = subs0.length > 1;
-    let c = `${fold ? `<details class="card tfold" data-tf="${esc(t.id)}" ${TF_OPEN().has(t.id) ? 'open' : ''}><summary class="topicrow">` : '<div class="card"><div class="topicrow">'}<span><b>${esc(t.name)}</b>${t.prof && t.prof !== COURSE.professors[0] ? `<span class="exlabel">${esc(t.prof)}’s lecture</span>` : ''}<small>${esc(fmtCite(t.cite))}</small>
+    let c = `${fold ? `<details class="card tfold" data-tf="${esc(t.id)}" ${TF_OPEN().has(t.id) ? 'open' : ''}><summary class="topicrow">` : '<div class="card"><div class="topicrow">'}<span><b>${esc(t.name)}</b>${t.prof && t.prof !== COURSE.professors[0] ? ` <span class="exlabel">${esc(t.prof)}’s lecture</span>` : ''}<small>${esc(t.label || fmtCite(t.cite))}</small>
       <span class="bar-meter seen"><span style="width:${Math.round(100 * tseen / tq.length)}%"></span></span></span>
       <span class="row"><small>${tseen}/${tq.length} seen · ${ta.pct == null ? '—' : ta.pct + '%'}</small>
       <button class="btn ghost" data-topic="${t.id}" data-ex="${examOf(tq[0])}">Drill</button>${coreBtn(tq, t.id, '', examOf(tq[0]))}</span>${fold ? `</summary><div class="meta tfhint">${subs0.length} sections</div>` : '</div>'}`;
     const subs = subs0;
     if (subs.length > 1) subs.forEach(sb => {
       const sq = tq.filter(q => q.sub === sb.id), sa = acc(sq), sseen = seenCount(sq);
-      c += `<div class="topicrow subrow"><span>${esc(sb.name)}<small>${sq.length} questions${sb.cite && sb.cite !== t.cite ? ' · ' + esc(fmtCite(sb.cite)) : ''}</small>
+      c += `<div class="topicrow subrow"><span>${esc(sb.name)}<small>${sq.length} questions${sb.cite && sb.cite !== t.cite ? ' · ' + esc(plainCite(sb.cite)) : ''}</small>
         <span class="bar-meter seen"><span style="width:${Math.round(100 * sseen / sq.length)}%"></span></span></span>
         <span class="row"><small>${sseen}/${sq.length} seen · ${sa.pct == null ? '—' : sa.pct + '%'}</small><button class="btn ghost" data-topic="${t.id}" data-sub="${sb.id}" data-ex="${examOf(sq[0])}">Drill</button>${coreBtn(sq, t.id, sb.id, examOf(sq[0]))}</span></div>`;
     });

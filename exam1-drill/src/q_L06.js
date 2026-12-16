@@ -1,4 +1,4 @@
-TOPICS.push({id:'L06', name:'Day 6: reading a curve question', prof:'Gottlieb', lecture:'L06',
+TOPICS.push({label:"Class 9/30 · review slides, part 3", id:'L06', name:'Day 6: reading a curve question', prof:'Gottlieb', lecture:'L06',
   cite:'Day 6 (9/30) — Pharmacodynamics reviews.pdf, Part 3',
   subs:[
     {id:'p3', name:'Desired vs undesired effects', cite:'Part 3 pages 1–2'},
