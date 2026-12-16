@@ -1,4 +1,4 @@
-TOPICS.push({id:"L11", name:"Day 11: β receptors, epinephrine and norepinephrine, β blockers, nitric oxide", prof:"Gottlieb", lecture:"L11",
+TOPICS.push({label:"Class 10/7 · adrenergic slides 33–85", id:"L11", name:"Day 11: β receptors, epinephrine and norepinephrine, β blockers, nitric oxide", prof:"Gottlieb", lecture:"L11",
   cite:"Day 11 (10/7) — PCOL-Adrenergic_PCOL-26s_PTII_pptx.pdf (slides 33–85 taught)",
   subs:[
     {id:"mirt", name:"Mirtazapine's adverse reactions", cite:"slide 33"},

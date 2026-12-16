@@ -3,7 +3,7 @@
 // ‘Inhibit Bioactivation’ and finished: Treating Poisonings Students Fall 2026 WCAG2,1A_pptx.pdf (no printed slide
 // numbers; every cite names the slide title), then the readings as she discussed them (DiPiro ch. e9; the Marraffa 2012
 // antidotes article; the AAPCC 2005 beta-blocker and calcium channel blocker guidelines, discussed from her key). See notes/L16.md.
-TOPICS.push({id:"L16", name:"Day 16: Treating poisonings II, the guideline discussion", prof:"Smith", lecture:"L16",
+TOPICS.push({label:"Class 10/19 · poisoning slides to the end, transcript", id:"L16", name:"Day 16: Treating poisonings II, the guideline discussion", prof:"Smith", lecture:"L16",
   cite:"Day 16 (10/19) — Treating Poisonings Students Fall 2026 WCAG2,1A_pptx.pdf (from ‘Inhibit Bioactivation’ to the end); transcript 10/19",
   subs:[
     {id:"absorbrev", name:"Preventing absorption revisited: what the outcome data show", cite:"review of ‘Toxicokinetic-Based Treatment Prevent Absorption’; DiPiro ch. e9; (T) 10/19"},

@@ -1,4 +1,4 @@
-TOPICS.push({id:'L05', name:'Day 5: spare receptors, regulation, quantal, TI', prof:'Gottlieb', lecture:'L05',
+TOPICS.push({label:"Class 9/29 · lecture slides, part 2 (pages 1–44)", id:'L05', name:'Day 5: spare receptors, regulation, quantal, TI', prof:'Gottlieb', lecture:'L05',
   cite:'Day 5 (9/29) — Pharmacodynamics-Day_4_-_5_2026s_pptx Part 2.pdf (pages 1–44)',
   subs:[
     {id:'spare', name:'Spare receptors', cite:'Part 2 pages 1–3'},

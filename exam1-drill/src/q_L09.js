@@ -1,4 +1,4 @@
-TOPICS.push({id:"L09", name:"Day 9: muscarinic receptors, agonists and antagonists", prof:"Gottlieb", lecture:"L09",
+TOPICS.push({label:"Class 10/6 · cholinergic slides", id:"L09", name:"Day 9: muscarinic receptors, agonists and antagonists", prof:"Gottlieb", lecture:"L09",
   cite:"Day 9 (10/6) — PCOL-Cholinergic-26s.pdf",
   subs:[
     {id:"overview", name:"Cholinergic system overview", cite:"slides 1–4"},

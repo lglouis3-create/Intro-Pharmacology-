@@ -2,7 +2,7 @@
 // Sources, in her order of authority: the 10/9 lecture transcript (Intro Pharm Lecture 10.09 EchoTranscript.txt),
 // then the deck Principles-of-Tox-Lecture-Students-Fall-2026_WCAG21A.pdf (slides cited by title: the deck has no
 // printed numbers), then the assigned reading RodriguezMozaz-EHP-2010.pdf. See notes/L13.md.
-TOPICS.push({id:"L13", name:"Day 13: Principles of toxicology", prof:"Smith", lecture:"L13",
+TOPICS.push({label:"Class 10/9 · slides, class transcript and assigned reading", id:"L13", name:"Day 13: Principles of toxicology", prof:"Smith", lecture:"L13",
   cite:"Day 13 (10/9) — Principles-of-Tox-Lecture-Students-Fall-2026_WCAG21A.pdf; transcript 10/9; reading RodriguezMozaz-EHP-2010.pdf",
   subs:[
     {id:"defs", name:"Definitions: toxicology, poison, toxin, toxicant, xenobiotic", cite:"slide ‘Definitions’; (T) 10/9"},

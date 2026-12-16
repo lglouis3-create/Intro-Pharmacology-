@@ -7,7 +7,7 @@
 // recorded in notes/L19.md only, not tested here. The 10/21 recap figures (gene structure, allele frequencies,
 // monogenic/polygenic) belong to the 10/21 writer; only the CYP2D6-specific trimodal-curve point is taken here.
 // Transporters, drug targets, integrated variants and the immune system were deferred to Monday 10/26 (next lecture).
-TOPICS.push({id:"L19", name:"Day 19: Pharmacogenomics examples, drug metabolizing enzymes", prof:"Smith", lecture:"L19",
+TOPICS.push({label:"Class 10/22 · examples slides 12–33, transcript", id:"L19", name:"Day 19: Pharmacogenomics examples, drug metabolizing enzymes", prof:"Smith", lecture:"L19",
   cite:"Day 19 (10/22) — PGx-Examples-Students-Fall-2026.pdf (taught slides 12-33, drug metabolizing enzymes); transcript 10/22",
   subs:[
     {id:"dme-overview", name:"When enzyme variants matter; the biggest factor; the clopidogrel pathway", cite:"PGx-Examples-Students-Fall-2026.pdf slides 'Variations in Drug Metabolizing Enzymes' (pp. 12-17); (T) 10/22"},

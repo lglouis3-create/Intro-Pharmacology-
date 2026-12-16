@@ -3,7 +3,7 @@
 // The answers in that file are the student's recorded quiz answers, not a key she posted. Each item is keyed on the recorded answer and
 // checked against her own words: transcript 10/21 (and 10/26 for warfarin dosing), Intro to PGx Lecture Students Fall 2026.pdf and
 // PGx-Examples-Students-Fall-2026.pdf. Question 1 is L18-067; questions 4, 8, 9 and 10 are QZ3-020 to QZ3-023 (10/20 material, Exam 3).
-TOPICS.push({id:'QZ4', name:'Quiz 4 (10/21 questions, verbatim)', prof:'Smith', lecture:'QZ4', cite:'Smith_Quiz_4_-_Intro_to_Pharmacogenomics.pdf',
+TOPICS.push({label:"Her quiz 4 on pharmacogenomics", id:'QZ4', name:'Quiz 4 (10/21 questions, verbatim)', prof:'Smith', lecture:'QZ4', cite:'Smith_Quiz_4_-_Intro_to_Pharmacogenomics.pdf',
   subs:[
     {id:'quiz5', name:'Quiz 4: questions on 10/21 material', cite:'Smith_Quiz_4_-_Intro_to_Pharmacogenomics.pdf'}
   ]});

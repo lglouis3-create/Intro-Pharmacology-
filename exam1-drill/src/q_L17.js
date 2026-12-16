@@ -5,7 +5,7 @@
 // PDF pp. 22–41 (nomenclature and types of genetic variants) were not reached: those questions carry lowYield and say so.
 // The deck copy used carries a student's handwritten annotations; they are not her slides and are not a source.
 // Readings (Katzung ch. 5; DiPiro e6) were not discussed on 10/20: no reading-tagged questions. See notes/L17.md.
-TOPICS.push({id:"L17", name:"Day 17: Introduction to pharmacogenomics", prof:"Smith", lecture:"L17",
+TOPICS.push({label:"Class 10/20 · pharmacogenomics intro, pages 1–21, transcript", id:"L17", name:"Day 17: Introduction to pharmacogenomics", prof:"Smith", lecture:"L17",
   cite:"Day 17 (10/20) — Intro_to_PGx_Lecture_Students_Fall_2026.pdf (taught PDF pp. 1–21; pp. 22–41 not reached); transcript 10/20",
   subs:[
     {id:"history", name:"Why pharmacogenomics: variation in response, primaquine, the timeline, twin studies", cite:"slides ‘Introduction: Inter-Individual Variations’ (p. 4), ‘History of Primaquine’ (p. 5), ‘Genomics History’ (p. 6), ‘Twin Studies Data’ (p. 7); (T) 10/20"},

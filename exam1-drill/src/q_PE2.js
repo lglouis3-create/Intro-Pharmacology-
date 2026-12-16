@@ -1,4 +1,4 @@
-TOPICS.push({id:'PE2', name:'His Exam 2 polls (verbatim)', prof:'Gottlieb', lecture:'PE2', cite:'PollEV’s Exam 2.pdf; Jeopardy 10/8 and review 10/9 (PollEV screenshots)',
+TOPICS.push({label:"His Exam 2 polls; Jeopardy 10/8 and review 10/9", id:'PE2', name:'His Exam 2 polls (verbatim)', prof:'Gottlieb', lecture:'PE2', cite:'PollEV’s Exam 2.pdf; Jeopardy 10/8 and review 10/9 (PollEV screenshots)',
   subs:[{id:'verbatim', name:'His polls, word for word', cite:'PollEV’s Exam 2.pdf'},{id:'variant', name:'Same idea, different correct option', cite:'PollEV’s Exam 2.pdf'}]});
 QUESTIONS.push(
 /* ---------------- Poll 1: activation of the SNS ---------------- */

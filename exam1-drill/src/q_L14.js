@@ -4,7 +4,7 @@
 // through teratogenesis. Sources, in her order of authority: the 10/13 transcript (Smith’s Intro Pharm
 // Lecture 10.13 Transcript.txt), then the decks (cited by slide title: neither deck prints slide numbers),
 // then the discussion guide. See notes/L14.md. The organ-specific slides are the 10/14 lecture.
-TOPICS.push({id:"L14", name:"Day 14: Toxicology day 2: indices, the reading, toxic responses", prof:"Smith", lecture:"L14",
+TOPICS.push({label:"Class 10/13 · toxic responses slides, discussion guide, transcript", id:"L14", name:"Day 14: Toxicology day 2: indices, the reading, toxic responses", prof:"Smith", lecture:"L14",
   cite:"Day 14 (10/13) — Toxic Responses Students Fall 2026 WCAG21A.pdf; Principles-of-Tox-Lecture-Students-Fall-2026_WCAG21A.pdf (finished); Discussion-Guide-Rodriguez-Mozaz-and-Weinberg-Student-2026 copy.pdf; transcript 10/13",
   subs:[
     {id:"potency", name:"Potency from curve shape: the C versus D trick question", cite:"Principles-of-Tox dose–response slides; (T) 10/13"},

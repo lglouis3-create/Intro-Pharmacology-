@@ -3,7 +3,7 @@
 // KeyDiscussionGuideRodriguez-MozazandWeinberg2026.docx (a table: Principle; For Humans; For Wildlife; rows Source,
 // Exposure, ADME, Dose, Target/MOA). On 10/13: "And I will later post a key, cause this is testable material."
 // Every answer below is keyed on the key's wording; her 10/13 words are the quotes.
-TOPICS.push({id:"RMK3", name:"Rodriguez-Mozaz and Weinberg discussion guide (her key)", prof:"Smith", lecture:"RMK3",
+TOPICS.push({label:"Her discussion guide key; class 10/13", id:"RMK3", name:"Rodriguez-Mozaz and Weinberg discussion guide (her key)", prof:"Smith", lecture:"RMK3",
   cite:"KeyDiscussionGuideRodriguez-MozazandWeinberg2026.docx; transcript 10/13 (her discussion of the guide)",
   subs:[
     {id:"source", name:"Source: flushing, animal waste, human waste; the same for wildlife", cite:"KeyDiscussionGuideRodriguez-MozazandWeinberg2026.docx, row Source"},

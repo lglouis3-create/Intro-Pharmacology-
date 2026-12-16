@@ -1,4 +1,4 @@
-TOPICS.push({id:"L02", name:"Day 2: signaling, binding and affinity", prof:"Gottlieb", lecture:"L02",
+TOPICS.push({label:"Class 9/23 · lecture slides", id:"L02", name:"Day 2: signaling, binding and affinity", prof:"Gottlieb", lecture:"L02",
   cite:"Day 2 (9/23) — Pharmacodynamics-Day_2_2026s copy.pdf",
   subs:[
     {id:"review", name:"Day 1 review (ion channels)", cite:"transcript 9/23"},

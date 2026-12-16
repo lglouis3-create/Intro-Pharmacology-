@@ -1,4 +1,4 @@
-TOPICS.push({id:'L03', name:'Day 3: dose–response curves and agonists', prof:'Gottlieb', lecture:'L03',
+TOPICS.push({label:"Class 9/24 · lecture slides", id:'L03', name:'Day 3: dose–response curves and agonists', prof:'Gottlieb', lecture:'L03',
   cite:'Day 3 (9/24) — Pharmacodynamics-Day_3_2026s.pdf',
   subs:[
     {id:'kd', name:'Affinity, Kd and mass action', cite:'slides ~3–~7; transcript 9/24'},

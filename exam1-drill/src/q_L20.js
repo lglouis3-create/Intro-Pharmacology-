@@ -7,7 +7,7 @@
 // pp. 48-56), warfarin with CYP2C9, VKORC1 and CYP4F2 (pp. 57-58), the HLA variants (pp. 59-60), and ended with the
 // class discussion of Furuta et al. 1998 (p. 61). Questions she put to the room are tagged "inclass".
 // Pharmacogenomic resources, the drug-label exercise and the HLA exercise moved to 10/27 (see notes/L20.md).
-TOPICS.push({id:"L20", name:"Day 20: Pharmacogenomics examples, TPMT dosing, transporters, drug targets, warfarin, HLA, Furuta", prof:"Smith", lecture:"L20",
+TOPICS.push({label:"Class 10/26 · examples pages 32–61, transcript, Furuta 1998", id:"L20", name:"Day 20: Pharmacogenomics examples, TPMT dosing, transporters, drug targets, warfarin, HLA, Furuta", prof:"Smith", lecture:"L20",
   cite:"Day 20 (10/26) — PGx-Examples-Students-Fall-2026.pdf (taught pp. 32-61); transcript 10/26; Furuta et al. 1998 (reading card furuta-1998)",
   subs:[
     {id:"tpmt-dose", name:"TPMT: the activity histogram, genotype-guided thiopurine dosing, Cheok and Evans", cite:"PGx-Examples-Students-Fall-2026.pdf slides 'Thiopurine Methyltransferase (TPMT)' 2-5 (pp. 32-35), 'Dosing 6MP without/with pharmacogenetics' (pp. 36-38); (T) 10/26"},

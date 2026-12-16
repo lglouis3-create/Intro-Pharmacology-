@@ -1,4 +1,4 @@
-TOPICS.push({id:'L01', name:'Day 1: drugs, receptors, potency', prof:'Gottlieb', lecture:'L01',
+TOPICS.push({label:"Class 9/22 · lecture slides", id:'L01', name:'Day 1: drugs, receptors, potency', prof:'Gottlieb', lecture:'L01',
   cite:'Day 1 (9/22) — Pharmacodynamics-Day-1-2026s.pdf',
   subs:[
     {id:'intro', name:'Must know vs should know', cite:'slides ~7–~12'},

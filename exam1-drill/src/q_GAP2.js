@@ -3,7 +3,7 @@
    predictions, Tier 2 drug pairs, Tier 3 reversals, his INCORRECT / least likely / All the above /
    drug-colon formats, variants of the 10/7 polls, word tracings, the RAAS cascade).
    Lecture ids stay L07–L12 per the deck each item comes from; see notes/GAP2.md. */
-TOPICS.push({id:"GAP2", name:"Exam 2 practice set: organs, drug pairs, reversals, his formats", prof:"Gottlieb", lecture:"L07",
+TOPICS.push({label:"Autonomic, NMJ, cholinergic, adrenergic and RAAS slides; class 9/30 to 10/8", id:"GAP2", name:"Exam 2 practice set: organs, drug pairs, reversals, his formats", prof:"Gottlieb", lecture:"L07",
   cite:"Autonomic Nervous System.pdf; PCOL-NMJ_PCOL_2026s_pptx.pdf; PCOL-Cholinergic-26s.pdf; PCOL-Adrenergic_PCOL-26s_PTII_pptx.pdf; PCOL-RAAS_26s.pdf; transcripts 9/30–10/8",
   subs:[
     {id:"organ", name:"Receptors on an organ and their responses", cite:"ANS slides 27–47; adrenergic 17–18, 40–44"},

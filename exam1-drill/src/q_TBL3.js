@@ -1,7 +1,7 @@
 // TBL3 — Dr. Smith's Poisoning Treatment Table 2026 KEY (Exam 3). Every answer is keyed on her key
 // (PoisoningTreatmentTable2026KEY.pdf); her 10/19 and 10/20 words are quoted where she said the point.
 // On 10/20: "So what I have in my table in the key is sufficient." Generated; see notes for sources.
-TOPICS.push({id:"TBL3", name:"Poisoning treatment table (her key)", prof:"Smith", lecture:"TBL3",
+TOPICS.push({label:"Her poisoning table key (12 rows); class 10/19 and 10/20", id:"TBL3", name:"Poisoning treatment table (her key)", prof:"Smith", lecture:"TBL3",
   cite:"PoisoningTreatmentTable2026KEY.pdf (12 rows); transcripts 10/19 and 10/20",
   subs:[
     {id:"cardio", name:"Cardiac drugs: beta blockers, calcium channel blockers, digoxin", cite:"rows ‘Beta blockers’, ‘Calcium channel blockers’, ‘Digoxin’"},
