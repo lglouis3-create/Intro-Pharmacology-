@@ -223,6 +223,7 @@ document.addEventListener('click', e => {
 document.addEventListener('keydown', e => {
   const m = document.getElementById('navmenu'); if (!m || m.hidden) return;
   if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); navMenuClose(true); return; }
+  if (e.key === 'Tab') { setTimeout(() => { const a = document.activeElement; if (!a || (!m.contains(a) && a.id !== 'navmore')) navMenuClose(false); }, 0); return; }
   if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
     const items = [...m.querySelectorAll('button, select')], i = items.indexOf(document.activeElement);
     if (i < 0 || document.activeElement.tagName === 'SELECT') return;
@@ -238,7 +239,7 @@ function nav() {
   const curMore = more.find(([k]) => k === CUR);
   const tab = ([k, l]) => `<button type="button" data-v="${k}" class="${k === CUR ? 'on' : ''}"${k === CUR ? ' aria-current="page"' : ''}>${l}</button>`;
   $('#nav').innerHTML = focusBtn() + main.map(tab).join('')
-    + `<button type="button" id="navmore" class="${curMore ? 'on' : ''}" aria-haspopup="true" aria-expanded="false" aria-controls="navmenu" aria-label="More pages${curMore ? ': ' + curMore[1] + ' is open' : ''}"${curMore ? ' aria-current="page"' : ''}>More<span class="nm-cur">${curMore ? ': ' + curMore[1] : ''}</span> ▾</button>`;
+    + `<button type="button" id="navmore" class="${curMore ? 'on' : ''}" aria-expanded="false" aria-controls="navmenu" aria-label="More pages${curMore ? ': ' + curMore[1] + ' is open' : ''}"${curMore ? ' aria-current="page"' : ''}>More<span class="nm-cur">${curMore ? ': ' + curMore[1] : ''}</span> ▾</button>`;
   let menu = document.getElementById('navmenu');
   if (!menu) { menu = document.createElement('div'); menu.id = 'navmenu'; menu.setAttribute('aria-label', 'More pages'); document.body.appendChild(menu); }
   menu.hidden = true;
